@@ -478,7 +478,7 @@
       // Optional alignment grid guides
       if (includeEditorChrome && this.showGuides) {
         ctx.save();
-        ctx.strokeStyle = "rgba(13, 122, 71, 0.35)";
+        ctx.strokeStyle = "rgba(30, 78, 216, 0.35)";
         ctx.setLineDash([5, 5]);
         ctx.lineWidth = 1;
         // Center vertical & horizontal guides
@@ -494,8 +494,8 @@
       // Active snap lines while dragging
       if (includeEditorChrome && (this.snapLines.x !== null || this.snapLines.y !== null)) {
         ctx.save();
-        ctx.strokeStyle = "#ec4899";
-        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = "#d4a23f";
+        ctx.lineWidth = 1.4;
         ctx.setLineDash([4, 3]);
         ctx.beginPath();
         if (this.snapLines.x !== null) {
@@ -532,7 +532,7 @@
           if (hovered) {
             const hb = this.getElementCanvasBox(hovered);
             ctx.save();
-            ctx.strokeStyle = "rgba(13, 122, 71, 0.45)";
+            ctx.strokeStyle = "rgba(30, 78, 216, 0.45)";
             ctx.lineWidth = 1.2;
             ctx.strokeRect(hb.x - 4, hb.y - 3, hb.w + 8, hb.h + 6);
             ctx.restore();
@@ -543,7 +543,7 @@
         if (sel) {
           const sb = this.getElementCanvasBox(sel);
           ctx.save();
-          ctx.strokeStyle = "#0d9488";
+          ctx.strokeStyle = "#2563eb";
           ctx.lineWidth = 1.8;
           ctx.strokeRect(sb.x - 4, sb.y - 3, sb.w + 8, sb.h + 6);
 
@@ -556,7 +556,7 @@
           ];
           for (const [cx, cy] of corners) {
             ctx.fillStyle = "#ffffff";
-            ctx.strokeStyle = "#0d9488";
+            ctx.strokeStyle = "#2563eb";
             ctx.lineWidth = 1.6;
             ctx.beginPath();
             ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
