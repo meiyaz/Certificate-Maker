@@ -525,7 +525,7 @@
         ctx.restore();
       }
 
-      // Selection & hover chrome (Canva-style bounding box)
+      // Selection & hover chrome (interactive bounding box)
       if (includeEditorChrome) {
         if (this.hoveredId && this.hoveredId !== this.selectedId) {
           const hovered = this.elements.find((el) => el.id === this.hoveredId);

@@ -28,7 +28,7 @@
     { id: "kids", label: "Kids & School" },
   ];
 
-  // Category-specific default certificate wording (zero Coding Bachelors branding)
+  // Category-specific default fictional placeholder wording
   const CATEGORY_DEFAULTS = {
     academic: {
       org: "NORTHRIDGE UNIVERSITY",
@@ -166,12 +166,12 @@
     ["academic", "Royal Honors Crest", "Royal Honors", "royal-ornate", "navyGold", "pro"],
     ["academic", "Crimson Valedictorian", "Valedictorian", "ribbon-crest", "crimsonSlate", "pro"],
     ["academic", "Dean's List Emerald", "Dean's List", "classic-frame", "emeraldGold", "pro"],
-    ["academic", "Oxford Burgundy", "Oxford Gold", "royal-ornate", "burgundyGold", "pro"],
+    ["academic", "Heritage Burgundy", "Heritage Gold", "royal-ornate", "burgundyGold", "pro"],
     ["academic", "Doctoral Midnight", "Doctoral Dark", "dark-luxury", "obsidianGold", "pro"],
     ["academic", "Summa Botanical", "Summa Laurel", "botanical-ring", "forestSage", "pro"],
     ["academic", "Academic Split Crest", "Split Crest", "split-panel", "navyGold", "pro"],
     ["academic", "Chancellor Plum", "Chancellor", "royal-ornate", "plumGold", "pro"],
-    ["academic", "Ivy League Arch", "Ivy League", "ribbon-crest", "emeraldGold", "pro"],
+    ["academic", "Classic Arch Crest", "Arch Crest", "ribbon-crest", "emeraldGold", "pro"],
     ["academic", "Thesis Fellow Gold", "Thesis Fellow", "dark-luxury", "midnightNavy", "pro"],
 
     // ---- Corporate & Business (14: 4 Free, 10 Pro) ----
@@ -246,7 +246,7 @@
     ["sports", "Victory Split", "Victory", "split-panel", "crimsonSlate", "pro"],
     ["sports", "Midnight Fight", "Arena Gold", "dark-luxury", "obsidianGold", "pro"],
     ["sports", "Triathlon Wave", "Triathlon", "angled-banner", "steelBlue", "pro"],
-    ["sports", "Olympic Crest", "Event Crest", "royal-ornate", "sunburstBlue", "pro"],
+    ["sports", "Championship Crest", "Champ Crest", "royal-ornate", "sunburstBlue", "pro"],
 
     // ---- Creative & Design (12: 4 Free, 8 Pro) ----
     ["creative", "Gallery White", "Gallery", "minimal-borderless", "terracotta", "free"],
@@ -866,7 +866,7 @@
   }
 
   /* ------------------------------------------------------------------ *
-   *  Initial Editable Elements Array for Any Theme (Canva-like objects)
+   *  Initial Editable Elements Array for Any Theme (interactive objects)
    * ------------------------------------------------------------------ */
 
   function createElementsForTheme(theme, recipientName = "Priya Sharma") {
