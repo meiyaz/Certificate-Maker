@@ -4,38 +4,52 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Generate and preview Coding Bachelors completion certificates directly in your browser. Supports single downloads, batch ZIP exports, custom PDF templates, and custom fonts.">
-  <title>Certificate Maker | Coding Bachelors</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='6' fill='%23262a2a'/%3E%3Crect x='6' y='6' width='28' height='28' rx='2' fill='none' stroke='%232ee88a' stroke-width='2.5'/%3E%3Cpath d='M9 28 L17 17 L23 24 L27 19 L31 28 Z' fill='none' stroke='%232ee88a' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='25' cy='13' r='2.5' fill='%232ee88a'/%3E%3C/svg%3E">
+  <meta name="description" content="Certify Studio — 100+ categorized certificate themes with a Canva-style drag-and-drop editor, PDF/PNG export, batch ZIP generation, purchased library, and export history.">
+  <title>Certify Studio | Certificate Maker &amp; Editor</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230d7a47'/%3E%3Crect x='7' y='9' width='26' height='22' rx='2.5' fill='none' stroke='%23ffffff' stroke-width='2.2'/%3E%3Cpath d='M12 18h16M12 23h10' stroke='%23a7f3d0' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='28' cy='27' r='5' fill='%23fbbf24'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-  <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
+  <a href="#appMain" class="skip-link visually-hidden">Skip to main content</a>
 
   <header class="site-header">
     <div class="header-inner">
       <div class="brand">
-        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-          <rect width="40" height="40" rx="6" fill="#2e3433" />
-          <rect x="6" y="6" width="28" height="28" rx="2" fill="none" stroke="#2ee88a" stroke-width="2.2" />
-          <path d="M9 28 L17 17 L23 24 L27 19 L31 28 Z" fill="none" stroke="#2ee88a" stroke-width="2" stroke-linejoin="round" />
-          <line x1="9" y1="30.5" x2="31" y2="30.5" stroke="#2ee88a" stroke-width="1.5" />
-          <circle cx="25" cy="13" r="2.2" fill="#2ee88a" />
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="9" fill="#0d7a47" />
+          <rect x="7" y="9" width="26" height="22" rx="2.5" fill="none" stroke="#ffffff" stroke-width="2.2" />
+          <path d="M12 18h16M12 23h10" stroke="#a7f3d0" stroke-width="2" stroke-linecap="round" />
+          <circle cx="28" cy="27" r="5" fill="#fbbf24" />
         </svg>
         <div class="brand-text">
-          <span class="brand-name">Coding Bachelors</span>
-          <span class="brand-sub">Certificate Studio</span>
+          <span class="brand-name">Certify Studio</span>
+          <span class="brand-sub">Design &amp; Issue Certificates</span>
         </div>
       </div>
 
+      <nav class="primary-nav" aria-label="Workspace navigation">
+        <button type="button" class="nav-tab" data-view="templates" aria-current="page">
+          Templates <span class="nav-count" id="navCountTemplates">102</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="editor">
+          Editor
+        </button>
+        <button type="button" class="nav-tab" data-view="library">
+          My Library <span class="nav-count" id="navCountLibrary">0</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="history">
+          History <span class="nav-count" id="navCountHistory">0</span>
+        </button>
+      </nav>
+
       <div class="header-actions">
         <button type="button" id="openPlansBtn" class="plan-btn" aria-haspopup="dialog">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7z" />
             <path d="M5 20h14" />
           </svg>
-          <span id="planBtnLabel">Upgrade · Pro</span>
+          <span id="planBtnLabel">Go Pro</span>
         </button>
 
         <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch color theme">
@@ -46,372 +60,423 @@
             <circle cx="12" cy="12" r="4" />
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
           </svg>
-          <span id="themeLabel">Theme</span>
         </button>
       </div>
     </div>
   </header>
 
-  <main class="workspace">
-    <div class="workspace-header">
-      <h1 id="main-heading" class="page-title" tabindex="-1">Certificate Maker</h1>
-      <p class="page-lead">Preview and issue personalized PDF certificates locally in your browser. Nothing you enter or upload leaves your device.</p>
-    </div>
+  <main id="appMain" class="app-main">
+    <!-- Toast / Status bar -->
+    <div id="globalStatus" class="global-toast" role="status" aria-live="polite" hidden></div>
 
-    <div class="workspace-grid">
-      <!-- Left controls column -->
-      <div class="controls-panel">
-        <section class="themes-section" aria-labelledby="themesHeading">
-          <div class="themes-header">
-            <h2 id="themesHeading" class="themes-title">Themes</h2>
-            <button type="button" id="browsePlansLink" class="btn-link">Compare plans</button>
-          </div>
-          <div id="themesGrid" class="themes-grid" role="group" aria-label="Certificate themes"></div>
-        </section>
-
-        <div class="mode-tabs" role="tablist" aria-label="Generation mode">
-          <button type="button" role="tab" id="tabSingle" class="tab-btn" aria-selected="true" aria-controls="panelSingle">
-            Single
-          </button>
-          <button type="button" role="tab" id="tabBatch" class="tab-btn" aria-selected="false" aria-controls="panelBatch" tabindex="-1">
-            Batch Export
-          </button>
+    <!-- ================================================================
+         VIEW 1: CATEGORIZED TEMPLATES GALLERY (102 THEMES)
+         ================================================================ -->
+    <section id="viewTemplates" class="view-section">
+      <div class="gallery-hero">
+        <div>
+          <h1 class="page-title">Certificate Templates</h1>
+          <p class="page-lead">Choose from 102 categorized, fully editable vector designs — customize any text, color, logo, or layout just like Canva.</p>
         </div>
+        <div class="gallery-hero-stats" id="galleryStats">30 Free · 72 Pro</div>
+      </div>
 
-        <!-- Single mode -->
-        <section id="panelSingle" class="tab-panel" role="tabpanel" aria-labelledby="tabSingle">
-          <p class="field-hint" style="margin-block-end: 0.85rem;">Fields marked <span class="required-mark" aria-hidden="true">*</span> are required.</p>
-          <form id="singleForm" aria-labelledby="tabSingle" novalidate>
-            <div class="field">
-              <label for="recipientName" class="field-label">
-                <span>Recipient name <span class="required-mark" aria-hidden="true">*</span></span>
-              </label>
-              <input
-                type="text"
-                id="recipientName"
-                name="recipientName"
-                class="text-input"
-                placeholder="e.g. Priya Sharma"
-                maxlength="120"
-                autocomplete="name"
-                enterkeyhint="done"
-                required
-                data-error="recipientNameError"
-              >
-              <div id="recipientNameError" class="error-msg">
-                <span role="img" aria-label="Error">!</span> Please enter a recipient name.
-              </div>
-              <p class="field-hint">Long names automatically scale down to stay within the certificate margins.</p>
-            </div>
+      <div class="gallery-controls">
+        <search class="search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input type="search" id="gallerySearch" class="search-input" placeholder="Search 102 themes (e.g. Royal, Tech, Marathon, Kids…)" aria-label="Search certificate themes">
+        </search>
 
-            <div id="proUnlockNote" class="pro-unlock-note" hidden>
-              <span id="proUnlockText"><strong>Pro theme preview</strong> — watermarked until unlocked.</span>
-              <button type="button" id="proUnlockQuickBtn" class="btn-gold btn-gold-sm">Unlock</button>
-            </div>
-
-            <div class="btn-row">
-              <button type="submit" id="issueBtn" class="btn-primary">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="7 10 12 15 17 10" />
-                  <line x1="12" y1="15" x2="12" y2="3" />
-                </svg>
-                <span id="issueBtnLabel">Download PDF</span>
-              </button>
-            </div>
-          </form>
-        </section>
-
-        <!-- Batch mode -->
-        <section id="panelBatch" class="tab-panel" role="tabpanel" aria-labelledby="tabBatch" hidden>
-          <form id="batchForm" aria-labelledby="tabBatch" novalidate>
-            <div class="field">
-              <div class="label-row">
-                <label for="batchNames" class="field-label">
-                  <span>Recipient names <span class="required-mark" aria-hidden="true">*</span></span>
-                </label>
-                <span id="batchCount" class="value-readout">0 names</span>
-              </div>
-              <textarea
-                id="batchNames"
-                name="batchNames"
-                class="text-area"
-                placeholder="Enter one name per line:&#10;Aarav Patel&#10;Meera Nair&#10;Rohan Verma"
-                required
-                data-error="batchNamesError"
-              ></textarea>
-              <div id="batchNamesError" class="error-msg">
-                <span role="img" aria-label="Error">!</span> Please enter at least one recipient name.
-              </div>
-              <div class="batch-meta">
-                <div class="file-row">
-                  <input type="file" id="batchFileInput" class="file-input-hidden" accept=".txt,.csv,text/plain,text/csv">
-                  <label for="batchFileInput" class="file-input-btn">Import CSV / TXT</label>
-                </div>
-                <label class="checkbox-label">
-                  <input type="checkbox" id="skipHeaderRow">
-                  <span>Skip first CSV row</span>
-                </label>
-              </div>
-              <p class="field-hint">CSV imports read the first column automatically. Blank lines are ignored.</p>
-            </div>
-
-            <div class="btn-row">
-              <button type="submit" id="batchZipBtn" class="btn-primary" data-export-mode="zip">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="7 10 12 15 17 10" />
-                  <line x1="12" y1="15" x2="12" y2="3" />
-                </svg>
-                <span>Download ZIP</span>
-              </button>
-              <button type="button" id="batchMergedBtn" class="btn-secondary" data-export-mode="merged">
-                Merged PDF
-              </button>
-            </div>
-
-            <div id="batchProgressWrap" class="batch-progress-wrap" hidden>
-              <label for="batchProgress" id="batchProgressLabel" class="field-hint">Preparing certificates…</label>
-              <progress id="batchProgress" class="batch-progress" max="100" value="0">0%</progress>
-            </div>
-          </form>
-        </section>
-
-        <!-- Shared status & customization -->
-        <div class="tab-panel" style="padding-block-start: 0;">
-          <div id="statusArea" class="status-area" role="status" aria-live="polite" hidden style="margin-block: 0 0.75rem;"></div>
-
-          <hr class="divider" style="margin-block-start: 0.25rem;">
-
-          <button type="button" id="toggleDetails" class="section-toggle" aria-expanded="false" aria-controls="detailsSettings">
-            <span>Certificate details</span>
-            <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9" />
-            </svg>
-          </button>
-
-          <div id="detailsSettings" class="collapsible-body" hidden>
-            <p id="detailsStaticNote" class="compact-note">
-              The <strong>Classic CB</strong> theme uses the original raster PDF with baked-in wording. Switch to <strong>Minimal Slate</strong>, <strong>Fresh Mint</strong>, or any <strong>Pro</strong> theme to edit title, date, course, ID, and signatories.
-            </p>
-            <div id="detailsFormFields" hidden>
-              <div class="field">
-                <label for="fieldOrg" class="field-label">Organization</label>
-                <input type="text" id="fieldOrg" class="compact-input" maxlength="60">
-              </div>
-              <div class="field">
-                <label for="fieldTitle" class="field-label">Certificate title</label>
-                <input type="text" id="fieldTitle" class="compact-input" maxlength="60">
-              </div>
-              <div class="field">
-                <label for="fieldLead" class="field-label">Intro line</label>
-                <input type="text" id="fieldLead" class="compact-input" maxlength="80">
-              </div>
-              <div class="field">
-                <label for="fieldDesc" class="field-label">Program / achievement text</label>
-                <textarea id="fieldDesc" class="compact-input" rows="2" maxlength="180" style="resize: vertical;"></textarea>
-              </div>
-              <div class="field-row">
-                <div class="field">
-                  <label for="fieldDate" class="field-label">Issue date</label>
-                  <input type="text" id="fieldDate" class="compact-input" maxlength="40">
-                </div>
-                <div class="field">
-                  <label for="fieldCertId" class="field-label">Certificate ID</label>
-                  <input type="text" id="fieldCertId" class="compact-input" maxlength="32" placeholder="CB-2026-0001">
-                </div>
-              </div>
-              <div class="field-row">
-                <div class="field">
-                  <label for="fieldSig1Name" class="field-label">Signatory 1</label>
-                  <input type="text" id="fieldSig1Name" class="compact-input" maxlength="40">
-                </div>
-                <div class="field">
-                  <label for="fieldSig1Role" class="field-label">Role 1</label>
-                  <input type="text" id="fieldSig1Role" class="compact-input" maxlength="40">
-                </div>
-              </div>
-              <div class="field-row">
-                <div class="field">
-                  <label for="fieldSig2Name" class="field-label">Signatory 2</label>
-                  <input type="text" id="fieldSig2Name" class="compact-input" maxlength="40">
-                </div>
-                <div class="field">
-                  <label for="fieldSig2Role" class="field-label">Role 2</label>
-                  <input type="text" id="fieldSig2Role" class="compact-input" maxlength="40">
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <hr class="divider">
-
-          <button type="button" id="toggleLayout" class="section-toggle" aria-expanded="false" aria-controls="layoutSettings">
-            <span>Text position &amp; style</span>
-            <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9" />
-            </svg>
-          </button>
-
-          <div id="layoutSettings" class="collapsible-body" hidden>
-            <fieldset class="segmented-group">
-              <legend>Alignment</legend>
-              <div class="segmented-options">
-                <label class="segmented-option">
-                  <input type="radio" name="textAlign" value="left" checked>
-                  <span>Left</span>
-                </label>
-                <label class="segmented-option">
-                  <input type="radio" name="textAlign" value="center">
-                  <span>Center</span>
-                </label>
-                <label class="segmented-option">
-                  <input type="radio" name="textAlign" value="right">
-                  <span>Right</span>
-                </label>
-              </div>
-            </fieldset>
-
-            <div class="field">
-              <div class="label-row">
-                <label for="fontSize" class="field-label">Font size</label>
-                <span id="fontSizeVal" class="value-readout">56 pt</span>
-              </div>
-              <input type="range" id="fontSize" class="range-input" min="20" max="96" step="1" value="56">
-            </div>
-
-            <div class="field-row">
-              <div class="field">
-                <div class="label-row">
-                  <label for="posX" class="field-label">X position</label>
-                  <span id="posXVal" class="value-readout">123 pt</span>
-                </div>
-                <input type="range" id="posX" class="range-input" min="20" max="760" step="1" value="123">
-              </div>
-              <div class="field">
-                <div class="label-row">
-                  <label for="posY" class="field-label">Y position</label>
-                  <span id="posYVal" class="value-readout">262 pt</span>
-                </div>
-                <input type="range" id="posY" class="range-input" min="20" max="560" step="1" value="262">
-              </div>
-            </div>
-
-            <div class="field">
-              <div class="label-row">
-                <label for="maxWidth" class="field-label">Max text width</label>
-                <span id="maxWidthVal" class="value-readout">597 pt</span>
-              </div>
-              <input type="range" id="maxWidth" class="range-input" min="150" max="800" step="1" value="597">
-            </div>
-
-            <div class="field-row" style="align-items: end;">
-              <div class="field">
-                <label for="textColor" class="field-label">Text color</label>
-                <div class="color-row">
-                  <input type="color" id="textColor" class="color-input" value="#1a1f24">
-                  <span id="textColorVal" class="value-readout">#1A1F24</span>
-                </div>
-              </div>
-              <div class="field" style="align-items: end;">
-                <button type="button" id="resetLayoutBtn" class="btn-secondary">Reset layout</button>
-              </div>
-            </div>
-          </div>
-
-          <hr class="divider">
-
-          <button type="button" id="toggleAssets" class="section-toggle" aria-expanded="false" aria-controls="assetSettings">
-            <span>Custom template &amp; font</span>
-            <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9" />
-            </svg>
-          </button>
-
-          <div id="assetSettings" class="collapsible-body" hidden>
-            <div class="field">
-              <span class="field-label">PDF template</span>
-              <div class="file-row">
-                <input type="file" id="templateUpload" class="file-input-hidden" accept="application/pdf,.pdf">
-                <label for="templateUpload" class="file-input-btn">Upload PDF</label>
-                <button type="button" id="resetTemplateBtn" class="btn-link" hidden>Use default</button>
-              </div>
-              <p id="templateName" class="field-hint">Using default: CBcert.pdf</p>
-            </div>
-
-            <div class="field">
-              <span class="field-label">Custom font (.ttf / .otf)</span>
-              <div class="file-row">
-                <input type="file" id="fontUpload" class="file-input-hidden" accept=".ttf,.otf,font/ttf,font/otf">
-                <label for="fontUpload" class="file-input-btn">Upload font</label>
-                <button type="button" id="resetFontBtn" class="btn-link" hidden>Use default</button>
-              </div>
-              <p id="fontName" class="field-hint">Using default: Sanchez-Regular.ttf</p>
-            </div>
-          </div>
+        <div class="tier-filter" role="group" aria-label="Filter by price tier">
+          <button type="button" class="pill-btn" data-tier="all" aria-pressed="true">All</button>
+          <button type="button" class="pill-btn" data-tier="free" aria-pressed="false">Free</button>
+          <button type="button" class="pill-btn" data-tier="pro" aria-pressed="false">Pro</button>
+          <button type="button" class="pill-btn" data-tier="unlocked" aria-pressed="false">Unlocked</button>
         </div>
       </div>
 
-      <!-- Right live preview column -->
-      <section class="preview-panel" aria-labelledby="previewHeading">
-        <div class="preview-toolbar">
-          <div class="preview-title-group">
-            <h2 id="previewHeading" class="preview-title">Live preview</h2>
-            <span id="previewMeta" class="preview-meta">842 × 595 pt · 56 pt</span>
-            <span id="previewTierPill" class="preview-tier-pill" hidden>Pro Preview</span>
+      <div id="categoryChips" class="category-chips" role="group" aria-label="Theme categories"></div>
+
+      <div class="gallery-meta-row">
+        <span id="galleryResultCount" class="muted-text">Showing 102 templates</span>
+        <button type="button" id="resetFiltersBtn" class="btn-link" hidden>Clear filters</button>
+      </div>
+
+      <div id="galleryGrid" class="gallery-grid"></div>
+      <p id="galleryEmpty" class="empty-state" hidden>No templates match your search. Try clearing filters or another keyword.</p>
+    </section>
+
+    <!-- ================================================================
+         VIEW 2: CANVA-LIKE INTERACTIVE EDITOR
+         ================================================================ -->
+    <section id="viewEditor" class="view-section" hidden>
+      <!-- Editor Top Toolbar -->
+      <div class="editor-toolbar">
+        <div class="toolbar-left">
+          <button type="button" id="backToGalleryBtn" class="tool-btn" title="Back to templates">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+            <span>Templates</span>
+          </button>
+          <div class="editor-theme-info">
+            <strong id="editorThemeName">Classic Ivory Diploma</strong>
+            <span id="editorTierBadge" class="inline-badge is-free">Free</span>
           </div>
-          <label class="checkbox-label">
-            <input type="checkbox" id="showGuides">
-            <span>Show alignment guides</span>
+        </div>
+
+        <div class="toolbar-center">
+          <button type="button" id="undoBtn" class="icon-tool-btn" aria-label="Undo" title="Undo (Ctrl+Z)" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M9 14 4 9l5-5" />
+              <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+            </svg>
+          </button>
+          <button type="button" id="redoBtn" class="icon-tool-btn" aria-label="Redo" title="Redo (Ctrl+Shift+Z)" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="m15 14 5-5-5-5" />
+              <path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13" />
+            </svg>
+          </button>
+          <span class="toolbar-sep" aria-hidden="true"></span>
+          <label class="toolbar-check">
+            <input type="checkbox" id="editorGuidesToggle">
+            <span>Guides</span>
           </label>
+          <select id="editorZoomSelect" class="toolbar-select" aria-label="Canvas zoom">
+            <option value="fit" selected>Fit</option>
+            <option value="0.75">75%</option>
+            <option value="1">100%</option>
+            <option value="1.2">120%</option>
+          </select>
         </div>
 
-        <div class="preview-stage">
-          <div id="canvasFrame" class="canvas-frame">
-            <canvas id="previewCanvas" class="preview-canvas" width="842" height="595" aria-label="Live certificate preview">
-              Live certificate preview showing the template with the entered recipient name.
-            </canvas>
-          </div>
-          <p id="previewFallback" class="preview-fallback" hidden>
-            Live preview is unavailable right now, but PDF generation still works when you click Download.
-          </p>
+        <div class="toolbar-right">
+          <button type="button" id="saveDesignBtn" class="tool-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+              <polyline points="17 21 17 13 7 13 7 21" />
+              <polyline points="7 3 7 8 15 8" />
+            </svg>
+            <span>Save</span>
+          </button>
+          <button type="button" id="downloadPngBtn" class="tool-btn">PNG</button>
+          <button type="button" id="downloadPdfBtn" class="btn-export-primary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span id="downloadPdfLabel">Download PDF</span>
+          </button>
         </div>
+      </div>
 
-        <div class="preview-footer">
-          <span id="previewCaption">Aligned with the template grid. Output PDF embeds vector text for sharp printing.</span>
-          <div id="batchPreviewNav" class="preview-batch-nav" hidden>
-            <button type="button" id="prevSampleBtn" class="icon-btn" aria-label="Previous recipient preview">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="15 18 9 12 15 6" />
-              </svg>
-            </button>
-            <span id="batchSampleCounter" class="value-readout">1 / 1</span>
-            <button type="button" id="nextSampleBtn" class="icon-btn" aria-label="Next recipient preview">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="9 18 15 12 9 6" />
-              </svg>
-            </button>
+      <div class="editor-shell">
+        <!-- Left Studio Sidebar -->
+        <aside class="studio-sidebar" aria-label="Editor controls">
+          <div class="studio-tabs" role="tablist" aria-label="Editor panels">
+            <button type="button" role="tab" class="studio-tab" data-panel="inspect" aria-selected="true">Edit</button>
+            <button type="button" role="tab" class="studio-tab" data-panel="elements" aria-selected="false">Add</button>
+            <button type="button" role="tab" class="studio-tab" data-panel="batch" aria-selected="false">Batch</button>
+            <button type="button" role="tab" class="studio-tab" data-panel="switch" aria-selected="false">Themes</button>
           </div>
+
+          <!-- Panel: Inspector / Quick Edit -->
+          <div id="studioPanelInspect" class="studio-panel" role="tabpanel">
+            <div id="proLockedBanner" class="pro-banner" hidden>
+              <div>
+                <strong>Pro Theme Preview</strong>
+                <p id="proLockedDesc">Unlock this theme (₹199) or go Pro to export without watermark.</p>
+              </div>
+              <button type="button" id="proBannerUnlockBtn" class="btn-gold btn-gold-sm">Unlock</button>
+            </div>
+
+            <div class="field-group">
+              <label for="quickRecipientInput" class="side-label">Recipient name</label>
+              <input type="text" id="quickRecipientInput" class="side-input" placeholder="Enter recipient name" maxlength="120">
+            </div>
+
+            <hr class="side-divider">
+
+            <div id="noSelectionHint" class="side-hint-box">
+              Click any text or image on the certificate to select, drag, or restyle it. <strong>Double-click</strong> text to edit directly on canvas.
+            </div>
+
+            <div id="elementInspector" hidden>
+              <div class="inspector-head">
+                <span id="inspectorElementLabel" class="inspector-title">Element</span>
+                <div class="inspector-actions">
+                  <button type="button" id="layerDownBtn" class="mini-btn" title="Send backward">↓</button>
+                  <button type="button" id="layerUpBtn" class="mini-btn" title="Bring forward">↑</button>
+                  <button type="button" id="duplicateElBtn" class="mini-btn" title="Duplicate">⧉</button>
+                  <button type="button" id="deleteElBtn" class="mini-btn is-danger" title="Delete">✕</button>
+                </div>
+              </div>
+
+              <div id="textInspectorControls">
+                <div class="field-group">
+                  <label for="inspText" class="side-label">Text content</label>
+                  <textarea id="inspText" class="side-textarea" rows="2"></textarea>
+                </div>
+
+                <div class="field-group">
+                  <label for="inspFont" class="side-label">Font</label>
+                  <select id="inspFont" class="side-input">
+                    <option value="sanchez">Sanchez Slab</option>
+                    <option value="serif">Classic Serif</option>
+                    <option value="serifBold">Classic Serif Bold</option>
+                    <option value="serifItalic">Elegant Italic</option>
+                    <option value="sans">Modern Sans</option>
+                    <option value="sansBold">Modern Sans Bold</option>
+                    <option value="mono">Monospace</option>
+                    <option value="custom" id="inspFontCustomOpt" hidden>Uploaded Custom Font</option>
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <div class="label-row">
+                    <label for="inspFontSize" class="side-label">Font size</label>
+                    <span id="inspFontSizeVal" class="mono-val">52 pt</span>
+                  </div>
+                  <input type="range" id="inspFontSize" class="range-input" min="8" max="110" step="0.5" value="52">
+                </div>
+
+                <div class="field-group">
+                  <label class="side-label">Alignment</label>
+                  <div class="seg-row" role="group" aria-label="Text alignment">
+                    <button type="button" class="seg-btn" data-align="left" aria-pressed="false">Left</button>
+                    <button type="button" class="seg-btn" data-align="center" aria-pressed="true">Center</button>
+                    <button type="button" class="seg-btn" data-align="right" aria-pressed="false">Right</button>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="inspColor" class="side-label">Color</label>
+                  <div class="color-picker-row">
+                    <input type="color" id="inspColor" class="color-swatch-input" value="#0f2444">
+                    <div class="color-presets" id="colorPresets">
+                      <button type="button" data-color="#0f2444" style="background:#0f2444" aria-label="Navy"></button>
+                      <button type="button" data-color="#134e3a" style="background:#134e3a" aria-label="Forest Green"></button>
+                      <button type="button" data-color="#c59d43" style="background:#c59d43" aria-label="Gold"></button>
+                      <button type="button" data-color="#5f1628" style="background:#5f1628" aria-label="Burgundy"></button>
+                      <button type="button" data-color="#1f2937" style="background:#1f2937" aria-label="Charcoal"></button>
+                      <button type="button" data-color="#f7f4ec" style="background:#f7f4ec" aria-label="Ivory"></button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <div class="label-row">
+                    <label for="inspWidth" class="side-label">Text box width</label>
+                    <span id="inspWidthVal" class="mono-val">650 pt</span>
+                  </div>
+                  <input type="range" id="inspWidth" class="range-input" min="80" max="780" step="2" value="650">
+                </div>
+              </div>
+
+              <div class="field-group">
+                <div class="label-row">
+                  <label for="inspOpacity" class="side-label">Opacity</label>
+                  <span id="inspOpacityVal" class="mono-val">100%</span>
+                </div>
+                <input type="range" id="inspOpacity" class="range-input" min="0.1" max="1" step="0.05" value="1">
+              </div>
+
+              <div class="pos-readout-row">
+                <span id="inspCoords" class="mono-val">x: 0 · y: 0 pt</span>
+                <button type="button" id="centerElementBtn" class="btn-link">Center X</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel: Elements & Uploads -->
+          <div id="studioPanelElements" class="studio-panel" role="tabpanel" hidden>
+            <div class="add-actions-grid">
+              <button type="button" id="addHeadingBtn" class="add-tile">
+                <strong>+ Heading</strong>
+                <span>Add title text</span>
+              </button>
+              <button type="button" id="addBodyBtn" class="add-tile">
+                <strong>+ Body text</strong>
+                <span>Subtitle or note</span>
+              </button>
+              <button type="button" id="addBadgeBtn" class="add-tile">
+                <strong>+ Distinction</strong>
+                <span>“With Distinction”</span>
+              </button>
+              <button type="button" id="addCertIdBtn" class="add-tile">
+                <strong>+ New ID</strong>
+                <span>Generate Cert ID</span>
+              </button>
+            </div>
+
+            <hr class="side-divider">
+
+            <div class="field-group">
+              <span class="side-label">Logo or handwritten signature</span>
+              <input type="file" id="uploadImageEl" class="visually-hidden" accept="image/png,image/jpeg,image/webp">
+              <label for="uploadImageEl" class="side-file-btn">+ Upload PNG / JPG</label>
+            </div>
+
+            <div class="field-group">
+              <span class="side-label">Custom background image</span>
+              <input type="file" id="uploadBgImage" class="visually-hidden" accept="image/png,image/jpeg">
+              <div class="inline-row">
+                <label for="uploadBgImage" class="side-file-btn">Upload background</label>
+                <button type="button" id="clearBgImageBtn" class="btn-link" hidden>Reset</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="side-label">Custom font (.ttf / .otf)</span>
+              <input type="file" id="uploadFontFile" class="visually-hidden" accept=".ttf,.otf,font/ttf,font/otf">
+              <label for="uploadFontFile" class="side-file-btn">Upload font</label>
+              <p id="uploadedFontName" class="side-meta"></p>
+            </div>
+
+            <hr class="side-divider">
+
+            <span class="side-label">Layers</span>
+            <ul id="layersList" class="layers-list"></ul>
+          </div>
+
+          <!-- Panel: Batch Export -->
+          <div id="studioPanelBatch" class="studio-panel" role="tabpanel" hidden>
+            <div class="field-group">
+              <div class="label-row">
+                <label for="batchNamesInput" class="side-label">Recipient names</label>
+                <span id="batchCountBadge" class="mono-val">0 names</span>
+              </div>
+              <textarea id="batchNamesInput" class="side-textarea" rows="6" placeholder="One name per line:&#10;Aarav Patel&#10;Meera Nair&#10;Rohan Verma"></textarea>
+              <div class="batch-file-row">
+                <input type="file" id="batchCsvInput" class="visually-hidden" accept=".csv,.txt,text/csv,text/plain">
+                <label for="batchCsvInput" class="side-file-btn">Import CSV / TXT</label>
+                <label class="toolbar-check">
+                  <input type="checkbox" id="batchSkipHeader">
+                  <span>Skip header</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="batch-buttons">
+              <button type="button" id="batchZipExportBtn" class="btn-export-primary" style="width:100%; justify-content:center;">Download ZIP</button>
+              <button type="button" id="batchMergedExportBtn" class="tool-btn" style="width:100%; justify-content:center;">Download Merged PDF</button>
+            </div>
+
+            <div id="batchProgressArea" class="batch-progress-area" hidden>
+              <span id="batchProgressText" class="side-meta">Generating…</span>
+              <progress id="batchProgressBar" max="100" value="0"></progress>
+            </div>
+          </div>
+
+          <!-- Panel: Quick Theme Switcher -->
+          <div id="studioPanelSwitch" class="studio-panel" role="tabpanel" hidden>
+            <div class="field-group">
+              <label for="sidebarCategorySelect" class="side-label">Category</label>
+              <select id="sidebarCategorySelect" class="side-input"></select>
+            </div>
+            <div id="sidebarThemesGrid" class="sidebar-themes-grid"></div>
+          </div>
+        </aside>
+
+        <!-- Center Interactive Canvas Stage -->
+        <div class="canvas-stage" id="canvasStage">
+          <div class="canvas-frame" id="canvasFrame">
+            <canvas id="editorCanvas" class="editor-canvas" aria-label="Interactive certificate design canvas"></canvas>
+          </div>
+          <p class="stage-tip">Tip: Click to select · Drag to move · Double-click text to edit · Arrow keys nudge · Ctrl+Z undo</p>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         VIEW 3: MY LIBRARY (PURCHASED TEMPLATES & SAVED DESIGNS)
+         ================================================================ -->
+    <section id="viewLibrary" class="view-section" hidden>
+      <div class="gallery-hero">
+        <div>
+          <h1 class="page-title">My Library</h1>
+          <p class="page-lead">Access all your unlocked Pro templates and custom saved designs in one place.</p>
+        </div>
+        <button type="button" id="libBrowsePlansBtn" class="btn-gold btn-gold-sm">Manage Plan</button>
+      </div>
+
+      <div class="sub-tabs" role="tablist" aria-label="Library sections">
+        <button type="button" role="tab" class="sub-tab" data-lib-tab="purchased" aria-selected="true">
+          Purchased &amp; Unlocked <span class="nav-count" id="libPurchasedCount">0</span>
+        </button>
+        <button type="button" role="tab" class="sub-tab" data-lib-tab="saved" aria-selected="false">
+          Saved Designs <span class="nav-count" id="libSavedCount">0</span>
+        </button>
+      </div>
+
+      <div id="libPurchasedPanel" role="tabpanel">
+        <div id="purchasedGrid" class="gallery-grid"></div>
+        <div id="purchasedEmpty" class="empty-state" hidden>
+          <p><strong>No purchased templates yet.</strong></p>
+          <p class="muted-text">Unlock any Pro theme individually (₹199) or activate Pro Membership to unlock all 72 designer themes.</p>
+          <button type="button" id="emptyBrowseProBtn" class="btn-gold btn-gold-sm" style="margin-block-start: 0.5rem;">Explore Pro Plans</button>
+        </div>
+      </div>
+
+      <div id="libSavedPanel" role="tabpanel" hidden>
+        <div id="savedDesignsGrid" class="gallery-grid"></div>
+        <div id="savedEmpty" class="empty-state" hidden>
+          <p><strong>No saved designs yet.</strong></p>
+          <p class="muted-text">Customize any template in the Editor and click <strong>Save</strong> to store your layout here.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         VIEW 4: EXPORT HISTORY
+         ================================================================ -->
+    <section id="viewHistory" class="view-section" hidden>
+      <div class="gallery-hero">
+        <div>
+          <h1 class="page-title">Export History</h1>
+          <p class="page-lead">Review, re-download, or reopen previously issued certificates saved in this browser.</p>
+        </div>
+        <button type="button" id="clearHistoryBtn" class="tool-btn" hidden>Clear History</button>
+      </div>
+
+      <div class="gallery-controls">
+        <search class="search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input type="search" id="historySearch" class="search-input" placeholder="Search by recipient name or theme…" aria-label="Search export history">
+        </search>
+      </div>
+
+      <div id="historyList" class="history-list"></div>
+      <div id="historyEmpty" class="empty-state" hidden>
+        <p><strong>No certificates issued yet.</strong></p>
+        <p class="muted-text">Every PDF, PNG, ZIP, or merged export you download will appear here automatically.</p>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
-    Coding Bachelors Certificate Studio · 100% client-side PDF generation powered by pdf-lib.
+    Certify Studio · 102 vector certificate themes &amp; Canva-style editor. All editing happens locally in your browser.
   </footer>
 
-  <!-- Native modal dialog for paid themes & membership (no role="dialog" / aria-modal needed) -->
+  <!-- Native <dialog> Plans, Paid Themes & Membership -->
   <dialog id="membershipDialog" class="membership-dialog" closedby="any" aria-labelledby="membershipTitle">
     <div class="dialog-inner">
       <div class="dialog-header">
         <div>
-          <h1 id="membershipTitle" class="dialog-title">Themes &amp; Pro Membership</h1>
-          <p class="dialog-subtitle">Unlock individual designer themes or go Pro for all current and future templates without watermarks.</p>
+          <h1 id="membershipTitle" class="dialog-title">Unlock Pro Themes &amp; Membership</h1>
+          <p class="dialog-subtitle">Buy a single template once or unlock all 72 Pro themes across every category.</p>
         </div>
         <form method="dialog">
           <button type="submit" value="close" class="dialog-close" aria-label="Close plans dialog">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
               <line x1="18" y1="6" x2="6" y2="18" />
               <line x1="6" y1="6" x2="18" y2="18" />
             </svg>
@@ -420,11 +485,11 @@
       </div>
 
       <div class="demo-banner">
-        <strong>Demo mode:</strong> Checkout is simulated locally in your browser (<code>localStorage</code>). No real charges are made. To sell live, connect Razorpay/Stripe and verify license keys on a backend.
+        <strong>Demo checkout:</strong> Purchases and unlocks are simulated locally in <code>localStorage</code> with no real charges. Connect Razorpay or Stripe + a backend webhook to accept live payments.
       </div>
 
       <div class="billing-toggle-row">
-        <div class="billing-switch" role="group" aria-label="Membership billing cycle">
+        <div class="billing-switch" role="group" aria-label="Billing cycle">
           <button type="button" id="billingMonthlyBtn" class="billing-option" aria-pressed="false">Monthly</button>
           <button type="button" id="billingYearlyBtn" class="billing-option" aria-pressed="true">
             Yearly <span class="save-tag">Save 50%</span>
@@ -437,27 +502,27 @@
         <article class="plan-card">
           <h2 class="plan-card-title">Free</h2>
           <p class="plan-price">₹0 <span>forever</span></p>
-          <p class="plan-desc">Everything needed for simple certificates.</p>
+          <p class="plan-desc">Great for quick everyday certificates.</p>
           <ul class="plan-features">
-            <li>3 Free themes (Classic CB, Minimal Slate, Fresh Mint)</li>
-            <li>Editable text fields on vector themes</li>
-            <li>Custom PDF template &amp; font upload</li>
-            <li>Single &amp; Batch export (ZIP / merged PDF)</li>
+            <li>30 Free themes across 8 categories</li>
+            <li>Full drag-and-drop Canva-like editor</li>
+            <li>PDF, PNG &amp; batch ZIP export</li>
+            <li>Export history &amp; saved designs</li>
           </ul>
-          <button type="button" id="planFreeBtn" class="btn-secondary" disabled>Current plan</button>
+          <button type="button" id="planFreeBtn" class="tool-btn" style="width:100%; justify-content:center;" disabled>Current plan</button>
         </article>
 
-        <article class="plan-card" id="singleThemePlanCard">
-          <h2 class="plan-card-title" id="singleThemePlanTitle">Single Theme</h2>
+        <article class="plan-card">
+          <h2 class="plan-card-title" id="singlePlanTitle">Single Theme</h2>
           <p class="plan-price">₹199 <span>one-time</span></p>
-          <p class="plan-desc" id="singleThemePlanDesc">Unlock one Pro theme permanently for clean exports.</p>
+          <p class="plan-desc" id="singlePlanDesc">Unlock one Pro theme permanently.</p>
           <ul class="plan-features">
-            <li>Watermark-free PDF &amp; batch exports</li>
-            <li>Editable title, date, ID &amp; signatories</li>
-            <li>Sharp vector borders &amp; seal medallion</li>
-            <li>Lifetime local unlock (this device)</li>
+            <li>Clean watermark-free PDF &amp; PNG</li>
+            <li>Saved in <strong>My Library → Purchased</strong></li>
+            <li>Unlimited edits &amp; batch exports</li>
+            <li>Custom logos, signatures &amp; fonts</li>
           </ul>
-          <button type="button" id="unlockSingleThemeBtn" class="btn-secondary" autofocus>Unlock theme (Demo)</button>
+          <button type="button" id="unlockSingleBtn" class="tool-btn" style="width:100%; justify-content:center;" autofocus>Unlock theme (Demo)</button>
         </article>
 
         <article class="plan-card is-featured">
@@ -466,10 +531,10 @@
           <p class="plan-price" id="proPriceDisplay">₹2,999 <span>/year</span></p>
           <p class="plan-desc" id="proPriceHint">Billed annually (₹250/month equivalent).</p>
           <ul class="plan-features">
-            <li><strong>All 3 Pro themes</strong> unlocked instantly</li>
-            <li>Royal Navy &amp; Gold, Midnight Executive, Botanical Laurel</li>
-            <li>Watermark-free high-res PDF &amp; ZIP exports</li>
-            <li>All future Pro themes included</li>
+            <li><strong>All 72 Pro themes</strong> unlocked instantly</li>
+            <li>All 8 categories — Academic, Corporate, Tech &amp; more</li>
+            <li>Watermark-free PDF, PNG &amp; ZIP exports</li>
+            <li>Future theme packs included</li>
           </ul>
           <button type="button" id="activateProBtn" class="btn-gold">Activate Pro (Demo)</button>
         </article>
@@ -478,10 +543,10 @@
       <div class="dialog-footer-bar">
         <form id="licenseForm" class="license-form" novalidate>
           <label for="licenseKeyInput" class="visually-hidden">License key</label>
-          <input type="text" id="licenseKeyInput" class="compact-input" placeholder="License key (demo: CB-PRO-DEMO)" autocomplete="off">
-          <button type="submit" class="btn-secondary" style="min-block-size: 38px;">Redeem key</button>
+          <input type="text" id="licenseKeyInput" class="side-input" placeholder="License key (demo: PRO-DEMO-2026)" autocomplete="off">
+          <button type="submit" class="tool-btn">Redeem key</button>
         </form>
-        <button type="button" id="resetDemoPlanBtn" class="btn-link" hidden>Reset to Free (demo)</button>
+        <button type="button" id="resetDemoBtn" class="btn-link" hidden>Reset to Free (demo)</button>
       </div>
       <p id="licenseFeedback" class="license-feedback" role="status" aria-live="polite"></p>
     </div>
@@ -489,11 +554,11 @@
 
   <script defer src="vendor/pdf-lib.min.js"></script>
   <script defer src="vendor/fontkit.umd.min.js"></script>
-  <script defer src="vendor/pdf.min.js"></script>
   <script defer src="vendor/jszip.min.js"></script>
   <script defer src="filesaver.js"></script>
   <script defer src="themes.js"></script>
-  <script defer src="index.js"></script>
+  <script defer src="editor.js"></script>
+  <script defer src="app.js"></script>
 </body>
 
 </html>
