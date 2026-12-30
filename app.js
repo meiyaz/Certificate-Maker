@@ -2,7 +2,7 @@
   "use strict";
 
   const STORAGE_KEYS = {
-    theme: "certify-ui-theme",
+    theme: "certify-ui-theme-v2",
     entitlements: "certify-entitlements-v2",
     history: "certify-history-v2",
     saved: "certify-saved-designs-v2",
@@ -272,16 +272,14 @@
    * ------------------------------------------------------------------ */
 
   function applyUiTheme(theme) {
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const effective = theme || (prefersDark ? "dark" : "light");
-    if (theme) document.documentElement.setAttribute("data-theme", theme);
-    else document.documentElement.removeAttribute("data-theme");
+    const effective = theme === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", effective);
     const isDark = effective === "dark";
     els.themeIconMoon.toggleAttribute("hidden", isDark);
     els.themeIconSun.toggleAttribute("hidden", !isDark);
     els.themeToggle.setAttribute(
       "aria-label",
-      isDark ? "Switch to light mode" : "Switch to dark mode"
+      isDark ? "Switch to soft light mode" : "Switch to dark mode"
     );
   }
 
@@ -292,11 +290,10 @@
     } catch {
       saved = null;
     }
-    applyUiTheme(saved === "dark" || saved === "light" ? saved : null);
+    applyUiTheme(saved === "light" ? "light" : "dark");
     els.themeToggle.addEventListener("click", () => {
       const cur = document.documentElement.getAttribute("data-theme");
-      const eff = cur || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-      const next = eff === "dark" ? "light" : "dark";
+      const next = cur === "light" ? "dark" : "light";
       try {
         localStorage.setItem(STORAGE_KEYS.theme, next);
       } catch {}
