@@ -84,6 +84,34 @@
     return { size, width: w };
   }
 
+  /** Scripts from Hebrew to Khmer join or reorder their letters, which pdf-lib cannot do even with the right font */
+  const JOINED_SCRIPTS = /[\u0590-\u109f\u1780-\u17ff]/;
+
+  function pdfFontCanDraw(font, text) {
+    if (JOINED_SCRIPTS.test(text)) return false;
+    if (!font.knownLetters) font.knownLetters = new Set(font.getCharacterSet());
+    return [...text].every((letter) => letter === "\n" || font.knownLetters.has(letter.codePointAt(0)));
+  }
+
+  /** The smallest rectangle around everything that was drawn, or null */
+  function paintedArea(ctx, width, height) {
+    const { data } = ctx.getImageData(0, 0, width, height);
+    let left = width;
+    let right = -1;
+    let top = -1;
+    let bottom = -1;
+    for (let y = 0; y < height; y += 1) {
+      for (let x = 0; x < width; x += 1) {
+        if (data[(y * width + x) * 4 + 3] === 0) continue;
+        if (top < 0) top = y;
+        bottom = y;
+        if (x < left) left = x;
+        if (x > right) right = x;
+      }
+    }
+    return right < 0 ? null : { x: left, y: top, w: right - left + 1, h: bottom - top + 1 };
+  }
+
   function alignedX(boxX, boxW, textW, align) {
     if (align === "center") return boxX + (boxW - textW) / 2;
     if (align === "right") return boxX + (boxW - textW);
@@ -433,6 +461,21 @@
      *  Canvas Rendering
      * ---------------------------------------------------------------- */
 
+    _drawTextOnCanvas(ctx, el) {
+      const box = this.getElementCanvasBox(el);
+      ctx.font = cssFontString(el.font, box.renderSize);
+      ctx.fillStyle = el.color || "#111827";
+      ctx.textBaseline = "alphabetic";
+
+      box.lines.forEach((line, idx) => {
+        const tw = ctx.measureText(line).width;
+        const drawX = alignedX(el.x, el.w, tw, el.align || "left");
+        const baselineY = PAGE_H - el.y + idx * box.lineH;
+        ctx.fillText(line, drawX, baselineY);
+      });
+      return box;
+    }
+
     render({ includeEditorChrome = true } = {}) {
       const ctx = this.ctx;
       ctx.save();
@@ -460,17 +503,7 @@
             ctx.drawImage(img, el.x, PAGE_H - el.y - el.h, el.w, el.h);
           }
         } else {
-          const box = this.getElementCanvasBox(el);
-          ctx.font = cssFontString(el.font, box.renderSize);
-          ctx.fillStyle = el.color || "#111827";
-          ctx.textBaseline = "alphabetic";
-
-          box.lines.forEach((line, idx) => {
-            const tw = ctx.measureText(line).width;
-            const drawX = alignedX(el.x, el.w, tw, el.align || "left");
-            const baselineY = PAGE_H - el.y + idx * box.lineH;
-            ctx.fillText(line, drawX, baselineY);
-          });
+          this._drawTextOnCanvas(ctx, el);
         }
         ctx.restore();
       }
@@ -834,6 +867,37 @@
       return fonts;
     }
 
+    /**
+     * The fonts in the PDF only know Latin letters. Text in Tamil, Hindi and other scripts, or with
+     * a sign such as the rupee, is drawn by the browser, which has the fonts, and placed as a picture.
+     */
+    async _drawTextAsPictureOnPdfPage(pdfDoc, page, el) {
+      const sharpness = 4;
+      const canvas = document.createElement("canvas");
+      canvas.width = PAGE_W * sharpness;
+      canvas.height = PAGE_H * sharpness;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(sharpness, sharpness);
+      this._drawTextOnCanvas(ctx, el);
+
+      // Keep only the part with the text, so that a batch of many certificates stays small
+      const area = paintedArea(ctx, canvas.width, canvas.height);
+      if (!area) return;
+      const cut = document.createElement("canvas");
+      cut.width = area.w;
+      cut.height = area.h;
+      cut.getContext("2d").drawImage(canvas, area.x, area.y, area.w, area.h, 0, 0, area.w, area.h);
+      const blob = await new Promise((resolve) => cut.toBlob(resolve, "image/png"));
+      const picture = await pdfDoc.embedPng(await blob.arrayBuffer());
+      page.drawImage(picture, {
+        x: area.x / sharpness,
+        y: PAGE_H - (area.y + area.h) / sharpness,
+        width: area.w / sharpness,
+        height: area.h / sharpness,
+        opacity: el.opacity ?? 1,
+      });
+    }
+
     async _drawElementsOnPdfPage(pdfDoc, page, fonts, PDFLib, recipientOverride) {
       const { rgb } = PDFLib;
 
@@ -863,6 +927,11 @@
             ? recipientOverride
             : String(el.text || "");
         if (!text.trim()) continue;
+
+        if (!pdfFontCanDraw(font, text)) {
+          await this._drawTextAsPictureOnPdfPage(pdfDoc, page, { ...el, text });
+          continue;
+        }
 
         const { r, g, b } = hexRgbFraction(el.color);
         const isRecipient = el.role === "recipient";

@@ -20,6 +20,7 @@ A client-side certificate design studio featuring **102 categorized original vec
 - **My Library**: View all **Purchased / Unlocked** Pro templates (with unlock source) and custom **Saved Designs** you can reopen anytime.
 - **Export History**: Automatic log of every generated PDF, PNG, Sample, ZIP, or Merged PDF export with search, **Edit**, **Re-download**, and delete.
 - **Batch Export**: Paste names or import `.csv` / `.txt` files to generate a **ZIP** of individual PDFs or a **merged multi-page PDF** using your customized design.
+- **Names in any script**: Tamil, Hindi and other names, and signs like ₹, also work in the PDF. The browser draws them, so they appear in the PDF as a sharp picture.
 - **Paid Themes & Pro Membership (Demo Mode)**:
   - Free (`₹0`): 30 Free themes, full visual drag-and-drop editor, PNG/PDF/ZIP export, history & saved designs.
   - Single Theme (`₹199` one-time) or Pro Membership (`₹499/mo` or `₹2,999/yr — Save 50%`).
