@@ -553,6 +553,52 @@
     </div>
   </dialog>
 
+  <!-- Native <dialog> Quick Template Preview -->
+  <dialog id="quickPreviewDialog" class="preview-dialog" closedby="any" aria-labelledby="quickPreviewTitle">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <div>
+          <div class="preview-dialog-title-row">
+            <h1 id="quickPreviewTitle" class="dialog-title">Template Preview</h1>
+            <span id="quickPreviewBadge" class="inline-badge is-free">Free</span>
+          </div>
+          <p id="quickPreviewSubtitle" class="dialog-subtitle">Category · Layout</p>
+        </div>
+        <form method="dialog">
+          <button type="submit" value="close" class="dialog-close" aria-label="Close template preview">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </form>
+      </div>
+
+      <div class="quick-preview-stage">
+        <div class="quick-preview-frame">
+          <canvas id="quickPreviewCanvas" class="quick-preview-canvas" width="1684" height="1190" aria-label="Full template preview"></canvas>
+        </div>
+      </div>
+
+      <div class="quick-preview-actions">
+        <button type="button" id="quickPreviewEditBtn" class="btn-export-primary" autofocus>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z" />
+          </svg>
+          <span>Edit in Studio</span>
+        </button>
+        <button type="button" id="quickPreviewUnlockBtn" class="btn-gold btn-gold-sm" hidden>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7z" />
+            <path d="M5 20h14" />
+          </svg>
+          <span id="quickPreviewUnlockLabel">Unlock Theme</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
   <script defer src="vendor/pdf-lib.min.js"></script>
   <script defer src="vendor/fontkit.umd.min.js"></script>
   <script defer src="vendor/jszip.min.js"></script>

@@ -965,5 +965,9 @@
   window.CertEditor = {
     CertificateEditor,
     FONT_DEFS,
+    cssFontString,
+    wrapLines,
+    computeFittedSingleLine,
+    alignedX,
   };
 })();

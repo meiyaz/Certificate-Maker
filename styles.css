@@ -401,19 +401,17 @@ body {
 }
 .muted-text { font-size: 0.85rem; color: var(--text-muted); }
 
-/* ---------------- Theme Card Grid (102 items) ---------------- */
+/* ---------------- Redesigned Theme Card Grid (102 items) ---------------- */
 
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
-  gap: 0.9rem;
+  grid-template-columns: repeat(auto-fill, minmax(238px, 1fr));
+  gap: 1rem;
 }
 
 .tpl-card {
   display: flex;
   flex-direction: column;
-  padding: 0.5rem;
-  gap: 0.45rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
   background: var(--bg-surface);
@@ -421,50 +419,261 @@ body {
   cursor: pointer;
   color: var(--text-primary);
   font: inherit;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.16s ease;
 }
-.tpl-card:hover { border-color: var(--brand-primary); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+.tpl-card:hover {
+  border-color: var(--brand-primary);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+.tpl-card:focus-within {
+  border-color: var(--brand-primary);
+}
+
+/* Inset stage framing the certificate sheet */
+.tpl-thumb-stage {
+  position: relative;
+  padding: 0.7rem;
+  background: linear-gradient(155deg, var(--bg-subtle) 0%, var(--bg-stage) 100%);
+  border-block-end: 1px solid var(--border-subtle);
+}
 
 .tpl-thumb {
   position: relative;
   aspect-ratio: 842 / 595;
   border-radius: 5px;
   overflow: hidden;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
   background: #ffffff;
 }
-.tpl-thumb svg { display: block; width: 100%; height: 100%; }
+
+.tpl-thumb svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.22s ease;
+}
+
+.tpl-card:hover .tpl-thumb svg {
+  transform: scale(1.025);
+}
+
+/* Smooth hover preview overlay with Eye icon */
+.tpl-thumb-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(9, 13, 22, 0.48);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.tpl-card:hover .tpl-thumb-overlay,
+.tpl-card:focus-within .tpl-thumb-overlay {
+  opacity: 1;
+}
+
+.tpl-preview-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.38rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(17, 22, 34, 0.9);
+  color: #f1f5fb;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 0.76rem;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
+}
 
 .badge-pill {
   position: absolute;
   inset-block-start: 6px;
   inset-inline-end: 6px;
-  padding: 2px 6px;
-  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  padding: 2px 7px;
+  border-radius: 999px;
   font-size: 0.62rem;
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
 }
-.badge-pill.is-free { background: rgba(20, 26, 25, 0.76); color: #ffffff; }
-.badge-pill.is-pro { background: #8f6814; color: #fff8e2; }
-.badge-pill.is-unlocked { background: #0d7a47; color: #ffffff; }
+.badge-pill.is-free { background: rgba(15, 23, 42, 0.85); color: #f1f5fb; border: 1px solid rgba(255, 255, 255, 0.16); }
+.badge-pill.is-pro { background: #92670f; color: #fff8e2; border: 1px solid rgba(255, 230, 150, 0.35); }
+.badge-pill.is-unlocked { background: #0f6b43; color: #eafff5; border: 1px solid rgba(114, 234, 176, 0.35); }
 
-.tpl-card-body { display: flex; flex-direction: column; gap: 0.15rem; padding-inline: 0.15rem; }
-.tpl-card-title { font-size: 0.875rem; font-weight: 700; line-height: 1.25; }
-.tpl-card-sub {
+.tpl-card-content {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  flex: 1;
+  padding: 0.7rem 0.75rem 0.75rem;
+  gap: 0.55rem;
+}
+
+.tpl-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.tpl-card-head {
+  display: flex;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 0.4rem;
+  gap: 0.5rem;
+}
+
+.tpl-card-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--text-primary);
+}
+
+.tpl-price-tag {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+}
+
+.tpl-price-tag.is-pro-price {
+  background: var(--brand-gold-soft);
+  color: var(--brand-gold);
+}
+
+.tpl-card-meta {
   font-size: 0.74rem;
   color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
 }
 
-.tpl-card-actions { display: flex; gap: 0.4rem; margin-block-start: auto; padding-block-start: 0.25rem; }
-.tpl-card-actions > button { flex: 1; }
+.tpl-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  margin-block-start: auto;
+  padding-block-start: 0.15rem;
+}
 
-/* ---------------- Canva-like Editor ---------------- */
+.tpl-card-actions > .tpl-main-btn {
+  flex: 1 1 auto;
+  min-block-size: 36px;
+  justify-content: center;
+}
+
+.tpl-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  inline-size: 36px;
+  block-size: 36px;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.tpl-icon-btn:hover {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+  background: var(--brand-primary-soft);
+}
+
+.tpl-icon-btn.is-danger:hover {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  border-color: var(--danger-border);
+}
+
+/* Quick Preview Native Dialog */
+.preview-dialog {
+  max-inline-size: 820px;
+  inline-size: calc(100% - 1.5rem);
+  max-block-size: 92dvh;
+  overflow-y: auto;
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+}
+
+.preview-dialog:modal { overscroll-behavior: contain; }
+.preview-dialog::backdrop {
+  background: rgba(6, 9, 16, 0.72);
+  backdrop-filter: blur(3px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.preview-dialog-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.quick-preview-stage {
+  padding: 0.9rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-stage);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.quick-preview-frame {
+  width: 100%;
+  max-inline-size: 740px;
+  aspect-ratio: 842 / 595;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: var(--shadow-paper);
+  background: #ffffff;
+}
+
+.quick-preview-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.quick-preview-actions {
+  margin-block-start: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+/* ---------------- Interactive Editor ---------------- */
 
 .editor-toolbar {
   display: flex;
@@ -1127,27 +1336,56 @@ body {
   }
 
   .tpl-card {
-    padding: 0.4rem;
-    gap: 0.35rem;
+    padding: 0;
+  }
+
+  .tpl-thumb-stage {
+    padding: 0.45rem;
+  }
+
+  .tpl-card-content {
+    padding: 0.55rem;
+    gap: 0.4rem;
   }
 
   .tpl-card-title {
     font-size: 0.8rem;
   }
 
-  .tpl-card-sub {
+  .tpl-card-meta {
     font-size: 0.68rem;
   }
 
+  .tpl-price-tag {
+    font-size: 0.65rem;
+    padding: 1px 5px;
+  }
+
   .tpl-card-actions {
-    flex-direction: column;
+    flex-direction: row;
     gap: 0.3rem;
   }
 
-  .tpl-card-actions > button {
-    min-block-size: 36px;
-    font-size: 0.76rem;
-    padding: 0.3rem 0.5rem;
+  .tpl-card-actions > .tpl-main-btn {
+    min-block-size: 34px;
+    font-size: 0.74rem;
+    padding: 0.25rem 0.45rem;
+  }
+
+  .tpl-icon-btn {
+    inline-size: 34px;
+    block-size: 34px;
+  }
+
+  .tpl-card-actions > .tpl-preview-compact {
+    flex: 0 0 34px;
+    inline-size: 34px;
+    min-block-size: 34px;
+    padding: 0;
+  }
+
+  .tpl-preview-label {
+    display: none;
   }
 
   /* Sub-tabs & History rows stack neatly */

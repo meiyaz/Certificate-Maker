@@ -181,6 +181,16 @@
     licenseKeyInput: $("licenseKeyInput"),
     licenseFeedback: $("licenseFeedback"),
     resetDemoBtn: $("resetDemoBtn"),
+
+    // Quick preview dialog
+    quickPreviewDialog: $("quickPreviewDialog"),
+    quickPreviewTitle: $("quickPreviewTitle"),
+    quickPreviewBadge: $("quickPreviewBadge"),
+    quickPreviewSubtitle: $("quickPreviewSubtitle"),
+    quickPreviewCanvas: $("quickPreviewCanvas"),
+    quickPreviewEditBtn: $("quickPreviewEditBtn"),
+    quickPreviewUnlockBtn: $("quickPreviewUnlockBtn"),
+    quickPreviewUnlockLabel: $("quickPreviewUnlockLabel"),
   };
 
   /* ------------------------------------------------------------------ *
@@ -364,14 +374,170 @@
     }
   }
 
+  function createSvgIcon(name, size = 15) {
+    const NS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("width", String(size));
+    svg.setAttribute("height", String(size));
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "2.2");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+
+    const add = (tag, attrs) => {
+      const node = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+      svg.append(node);
+    };
+
+    if (name === "eye") {
+      add("path", { d: "M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" });
+      add("circle", { cx: 12, cy: 12, r: 3 });
+    } else if (name === "pencil") {
+      add("path", { d: "M12 20h9" });
+      add("path", { d: "M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z" });
+    } else if (name === "crown") {
+      add("path", { d: "m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7z" });
+      add("path", { d: "M5 20h14" });
+    } else if (name === "check") {
+      add("polyline", { points: "20 6 9 17 4 12" });
+    } else if (name === "trash") {
+      add("path", { d: "M3 6h18" });
+      add("path", { d: "M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2" });
+      add("path", { d: "M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" });
+    }
+    return svg;
+  }
+
+  function formatLayoutName(layout) {
+    return String(layout || "")
+      .split("-")
+      .map((w) => (w ? w[0].toUpperCase() + w.slice(1) : ""))
+      .join(" ");
+  }
+
+  function renderQuickPreviewCanvas(theme, locked) {
+    const canvas = els.quickPreviewCanvas;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const scale = 2;
+    const W = 842;
+    const H = 595;
+    canvas.width = W * scale;
+    canvas.height = H * scale;
+
+    const { cssFontString, wrapLines, computeFittedSingleLine, alignedX } = window.CertEditor;
+
+    ctx.save();
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    window.CertThemes.drawThemeBackgroundCanvas(ctx, theme);
+
+    const previewEls = window.CertThemes.createElementsForTheme(theme, "Priya Sharma");
+    for (const el of previewEls) {
+      if (el.type !== "text") continue;
+      ctx.save();
+      ctx.globalAlpha = el.opacity ?? 1;
+
+      const size = el.fontSize || 14;
+      const boxW = el.w || 400;
+      let renderSize = size;
+      let lines;
+
+      if (el.role === "recipient") {
+        const fitted = computeFittedSingleLine(el.text || "", size, boxW, (t, sz) => {
+          ctx.font = cssFontString(el.font, sz);
+          return ctx.measureText(t).width;
+        });
+        renderSize = fitted.size;
+        lines = [el.text || ""];
+      } else {
+        ctx.font = cssFontString(el.font, size);
+        lines = wrapLines(el.text || "", boxW, (t) => ctx.measureText(t).width);
+      }
+
+      ctx.font = cssFontString(el.font, renderSize);
+      ctx.fillStyle = el.color || "#111827";
+      ctx.textBaseline = "alphabetic";
+      const lineH = renderSize * 1.25;
+
+      lines.forEach((line, idx) => {
+        const tw = ctx.measureText(line).width;
+        const drawX = alignedX(el.x, boxW, tw, el.align || "left");
+        ctx.fillText(line, drawX, H - el.y + idx * lineH);
+      });
+      ctx.restore();
+    }
+
+    if (locked) {
+      ctx.save();
+      ctx.globalAlpha = theme.palette.dark ? 0.24 : 0.17;
+      ctx.translate(W / 2, H / 2);
+      ctx.rotate(-0.4);
+      ctx.font = "800 56px system-ui, -apple-system, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = theme.palette.dark ? "#f5d784" : "#8a6412";
+      ctx.fillText("PRO PREVIEW", 0, 0);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function openQuickPreview(theme) {
+    if (!els.quickPreviewDialog) return;
+    const unlocked = isThemeUnlocked(theme);
+    els.quickPreviewTitle.textContent = theme.name;
+    els.quickPreviewSubtitle.textContent = `${getCategoryLabel(theme.category)} · ${formatLayoutName(theme.layout)}`;
+    els.quickPreviewBadge.textContent =
+      theme.tier === "free" ? "Free" : unlocked ? "Unlocked" : `Pro · ₹${theme.priceINR}`;
+    els.quickPreviewBadge.className = `inline-badge ${
+      theme.tier === "free" ? "is-free" : unlocked ? "is-unlocked" : "is-pro"
+    }`;
+
+    els.quickPreviewEditBtn.onclick = () => {
+      els.quickPreviewDialog.close();
+      openThemeInEditor(theme.id);
+    };
+
+    els.quickPreviewUnlockBtn.hidden = unlocked;
+    if (!unlocked) {
+      els.quickPreviewUnlockLabel.textContent = `Unlock ₹${theme.priceINR} / Go Pro`;
+      els.quickPreviewUnlockBtn.onclick = () => {
+        els.quickPreviewDialog.close();
+        openThemeInEditor(theme.id);
+        openMembershipDialog(null);
+      };
+    }
+
+    renderQuickPreviewCanvas(theme, !unlocked);
+    if (typeof els.quickPreviewDialog.showModal === "function") {
+      els.quickPreviewDialog.showModal();
+    }
+  }
+
   function createThemeCard(theme, { showPurchaseSource, onActionLabel } = {}) {
     const unlocked = isThemeUnlocked(theme);
     const card = document.createElement("article");
     card.className = "tpl-card";
 
+    // Framed inset thumbnail stage
+    const stage = document.createElement("div");
+    stage.className = "tpl-thumb-stage";
+
     const thumb = document.createElement("div");
     thumb.className = "tpl-thumb";
     thumb.append(createThemeThumbSvg(theme));
+
+    const overlay = document.createElement("div");
+    overlay.className = "tpl-thumb-overlay";
+    const chip = document.createElement("span");
+    chip.className = "tpl-preview-chip";
+    chip.append(createSvgIcon("eye", 14), document.createTextNode("Preview"));
+    overlay.append(chip);
+    thumb.append(overlay);
 
     const badge = document.createElement("span");
     if (theme.tier === "free") {
@@ -379,63 +545,105 @@
       badge.textContent = "Free";
     } else if (unlocked) {
       badge.className = "badge-pill is-unlocked";
-      badge.textContent = "Unlocked";
+      badge.append(createSvgIcon("check", 10), document.createTextNode("Unlocked"));
     } else {
       badge.className = "badge-pill is-pro";
-      badge.textContent = "PRO";
+      badge.append(createSvgIcon("crown", 10), document.createTextNode("PRO"));
     }
     thumb.append(badge);
+    stage.append(thumb);
+
+    // Card content area
+    const content = document.createElement("div");
+    content.className = "tpl-card-content";
 
     const body = document.createElement("div");
     body.className = "tpl-card-body";
+
+    const head = document.createElement("div");
+    head.className = "tpl-card-head";
     const title = document.createElement("div");
     title.className = "tpl-card-title";
     title.textContent = theme.name;
-    const sub = document.createElement("div");
-    sub.className = "tpl-card-sub";
-    const catSpan = document.createElement("span");
-    catSpan.textContent = getCategoryLabel(theme.category).split(" ")[0];
-    const priceSpan = document.createElement("span");
-    if (showPurchaseSource) {
-      priceSpan.textContent = showPurchaseSource;
-    } else if (theme.tier === "free") {
-      priceSpan.textContent = "Free";
-    } else if (unlocked) {
-      priceSpan.textContent = "Owned";
-    } else {
-      priceSpan.textContent = `₹${theme.priceINR}`;
-    }
-    sub.append(catSpan, priceSpan);
-    body.append(title, sub);
 
+    const priceTag = document.createElement("span");
+    priceTag.className = `tpl-price-tag${!unlocked ? " is-pro-price" : ""}`;
+    if (showPurchaseSource) {
+      priceTag.textContent = showPurchaseSource;
+    } else if (theme.tier === "free") {
+      priceTag.textContent = "Free";
+    } else if (unlocked) {
+      priceTag.textContent = "Owned";
+    } else {
+      priceTag.textContent = `₹${theme.priceINR}`;
+    }
+    head.append(title, priceTag);
+
+    const meta = document.createElement("div");
+    meta.className = "tpl-card-meta";
+    meta.textContent = `${getCategoryLabel(theme.category).split(" ")[0]} · ${formatLayoutName(theme.layout)}`;
+    body.append(head, meta);
+
+    // Action row with crisp icons
     const actions = document.createElement("div");
     actions.className = "tpl-card-actions";
-    const openBtn = document.createElement("button");
-    openBtn.type = "button";
-    openBtn.className = unlocked ? "btn-export-primary" : "tool-btn";
-    openBtn.style.justifyContent = "center";
-    openBtn.textContent = onActionLabel || (unlocked ? "Edit template" : "Preview");
-    openBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      openThemeInEditor(theme.id);
-    });
-    actions.append(openBtn);
 
-    if (!unlocked) {
-      const buyBtn = document.createElement("button");
-      buyBtn.type = "button";
-      buyBtn.className = "btn-gold btn-gold-sm";
-      buyBtn.textContent = "Unlock";
-      buyBtn.addEventListener("click", (e) => {
+    if (unlocked) {
+      const editBtn = document.createElement("button");
+      editBtn.type = "button";
+      editBtn.className = "btn-export-primary tpl-main-btn";
+      editBtn.append(
+        createSvgIcon("pencil", 14),
+        document.createTextNode(onActionLabel || "Edit")
+      );
+      editBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openThemeInEditor(theme.id);
+      });
+
+      const previewBtn = document.createElement("button");
+      previewBtn.type = "button";
+      previewBtn.className = "tpl-icon-btn";
+      previewBtn.setAttribute("aria-label", `Preview ${theme.name}`);
+      previewBtn.title = "Quick preview";
+      previewBtn.append(createSvgIcon("eye", 16));
+      previewBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openQuickPreview(theme);
+      });
+
+      actions.append(editBtn, previewBtn);
+    } else {
+      const previewBtn = document.createElement("button");
+      previewBtn.type = "button";
+      previewBtn.className = "tool-btn tpl-main-btn tpl-preview-compact";
+      previewBtn.setAttribute("aria-label", `Preview ${theme.name}`);
+      previewBtn.title = "Quick preview";
+      const previewLabel = document.createElement("span");
+      previewLabel.className = "tpl-preview-label";
+      previewLabel.textContent = "Preview";
+      previewBtn.append(createSvgIcon("eye", 15), previewLabel);
+      previewBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openQuickPreview(theme);
+      });
+
+      const unlockBtn = document.createElement("button");
+      unlockBtn.type = "button";
+      unlockBtn.className = "btn-gold btn-gold-sm tpl-main-btn";
+      unlockBtn.append(createSvgIcon("crown", 13), document.createTextNode("Unlock"));
+      unlockBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         openThemeInEditor(theme.id);
         openMembershipDialog(null);
       });
-      actions.append(buyBtn);
+
+      actions.append(previewBtn, unlockBtn);
     }
 
-    card.append(thumb, body, actions);
-    card.addEventListener("click", () => openThemeInEditor(theme.id));
+    content.append(body, actions);
+    card.append(stage, content);
+    card.addEventListener("click", () => openQuickPreview(theme));
     return card;
   }
 
@@ -738,45 +946,66 @@
       const card = document.createElement("article");
       card.className = "tpl-card";
 
+      const stage = document.createElement("div");
+      stage.className = "tpl-thumb-stage";
+
       const thumb = document.createElement("div");
       thumb.className = "tpl-thumb";
       thumb.append(createThemeThumbSvg(theme));
+      stage.append(thumb);
+
+      const content = document.createElement("div");
+      content.className = "tpl-card-content";
 
       const body = document.createElement("div");
       body.className = "tpl-card-body";
+      const head = document.createElement("div");
+      head.className = "tpl-card-head";
       const t = document.createElement("div");
       t.className = "tpl-card-title";
       t.textContent = design.name;
+      const tag = document.createElement("span");
+      tag.className = "tpl-price-tag";
+      tag.textContent = "Saved";
+      head.append(t, tag);
       const s = document.createElement("div");
-      s.className = "tpl-card-sub";
+      s.className = "tpl-card-meta";
       s.textContent = `${theme.name} · ${new Date(design.savedAt).toLocaleDateString()}`;
-      body.append(t, s);
+      body.append(head, s);
 
       const actions = document.createElement("div");
       actions.className = "tpl-card-actions";
       const openBtn = document.createElement("button");
       openBtn.type = "button";
-      openBtn.className = "btn-export-primary";
-      openBtn.style.justifyContent = "center";
-      openBtn.textContent = "Edit";
-      openBtn.addEventListener("click", () => {
+      openBtn.className = "btn-export-primary tpl-main-btn";
+      openBtn.append(createSvgIcon("pencil", 14), document.createTextNode("Edit"));
+      openBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
         editor.loadSnapshot(design.snapshot);
         switchView("editor");
         toast(`Opened saved design "${design.name}".`, "info");
       });
       const delBtn = document.createElement("button");
       delBtn.type = "button";
-      delBtn.className = "tool-btn";
-      delBtn.style.justifyContent = "center";
-      delBtn.textContent = "Delete";
-      delBtn.addEventListener("click", () => {
+      delBtn.className = "tpl-icon-btn is-danger";
+      delBtn.setAttribute("aria-label", `Delete ${design.name}`);
+      delBtn.title = "Delete saved design";
+      delBtn.append(createSvgIcon("trash", 15));
+      delBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
         state.savedDesigns = state.savedDesigns.filter((d) => d.id !== design.id);
         writeJson(STORAGE_KEYS.saved, state.savedDesigns);
         updateNavCounts();
         renderLibrary();
       });
       actions.append(openBtn, delBtn);
-      card.append(thumb, body, actions);
+      content.append(body, actions);
+      card.append(stage, content);
+      card.addEventListener("click", () => {
+        editor.loadSnapshot(design.snapshot);
+        switchView("editor");
+        toast(`Opened saved design "${design.name}".`, "info");
+      });
       els.savedDesignsGrid.append(card);
     }
   }
@@ -959,13 +1188,16 @@
       const r = d.getBoundingClientRect();
       return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
     };
-    let pressed = false;
-    els.membershipDialog.addEventListener("pointerdown", (e) => {
-      pressed = outside(e, els.membershipDialog);
-    });
-    els.membershipDialog.addEventListener("pointerup", (e) => {
-      if (pressed && outside(e, els.membershipDialog)) els.membershipDialog.close();
-    });
+    for (const dialog of document.querySelectorAll('dialog[closedby="any"]')) {
+      let pressed = false;
+      dialog.addEventListener("pointerdown", (e) => {
+        pressed = outside(e, dialog);
+      });
+      dialog.addEventListener("pointerup", (e) => {
+        if (pressed && outside(e, dialog)) dialog.close();
+        pressed = false;
+      });
+    }
   }
 
   /* ------------------------------------------------------------------ *
@@ -1315,6 +1547,9 @@
     els.membershipDialog.addEventListener("close", () => {
       els.membershipDialog.returnValue = "";
       state.pendingExportAction = null;
+    });
+    els.quickPreviewDialog?.addEventListener("close", () => {
+      els.quickPreviewDialog.returnValue = "";
     });
     els.billingMonthlyBtn.addEventListener("click", () => {
       state.entitlements.billingCycle = "monthly";
